@@ -1,9 +1,8 @@
 {
   "title": "2027 釜山五天四夜自由行 🇰🇷",
-  "subtitle": "2027/03/10（三）～03/14（日）｜4 位大人｜Busan Travel Journal",
+  "subtitle": "2027/03/10（三）～03/14（日）｜Busan Travel Journal",
   "startDate": "2027-03-10",
   "endDate": "2027-03-14",
-  "travelers": 4,
   "timezone": "Asia/Seoul",
   "coverImage": null,
   "flights": [
@@ -52,12 +51,12 @@
     {
       "name": "計程車",
       "time": "約 60～100 分鐘",
-      "note": "一般車不一定能放下四個大型行李箱；可能需分乘兩台。"
+      "note": "一般車的乘客與行李容量有限，可能需分乘兩台。"
     },
     {
       "name": "大型計程車",
       "time": "約 60～100 分鐘",
-      "note": "事先確認四人及四個大型行李箱的容量並預約。"
+      "note": "依去程、回程各自的人數與行李數確認容量並預約。"
     },
     {
       "name": "機場巴士",

@@ -35,6 +35,12 @@ test('V3.6 dates, order, time slots and non-lodging activity fields are preserve
  }
  assert.deepEqual(days.map(d=>d.activities.length),[9,11,8,12,7]);
 });
+test('traveler counts follow the five trip dates',()=>{
+ assert.deepEqual(days.map(({date,travelers})=>[date,travelers]),[
+  ['2027-03-10',5],['2027-03-11',5],['2027-03-12',5],['2027-03-13',4],['2027-03-14',4]
+ ]);
+ assert.equal('travelers' in trip,false);
+});
 test('all restaurant roles preserved; youth intestines is fourth backup only',()=>{
  for(const [id,group] of Object.entries(oldGroups))assert.deepEqual(groups[id].filter(g=>g.restaurantId!=='youth-intestines'),group);
  assert.deepEqual(groups['d4-lunch'][4],{restaurantId:'youth-intestines',role:'alternative'});

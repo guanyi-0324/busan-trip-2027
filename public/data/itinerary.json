@@ -62,12 +62,12 @@
         "after": false,
         "transport": {
           "from": "金海機場",
-          "to": "海雲台預計住宿",
           "mode": "大型計程車",
           "duration": "60～90 分鐘",
           "alternative": "機場巴士／地鐵＋輕軌",
           "transfer": "視方式而定",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "toPlaceId": "haeundae-lodging"
         },
         "routePlaceIds": [
           "airport-station",
@@ -81,7 +81,7 @@
             "機場站（공항역）：搭釜山－金海輕軌，往沙上（사상）方向。",
             "沙上站（사상역）下車，依指示轉乘釜山地鐵 2 號線。",
             "搭往萇山（장산）方向列車，在海雲台站（해운대역）下車；主要轉乘一次。",
-            "住宿未定：教學先到海雲台站，之後步行或短程計程車；出口、距離、時間、電梯皆待 Airbnb 地址確認。"
+            "海雲台站下車後，使用下方住宿導航步行或搭短程計程車，出口與電梯依現場指示。"
           ],
           "duration": "參考約 80～90 分鐘（CLUBD OASIS 交通指南含末段步行；實際到海雲台站時間及候車需重查）。原 18:00～19:15 為既有計程車時段，地鐵可能超出，當日須評估。",
           "fare": "參考資料列約 ₩1,800／成人，四人約 ₩7,200；這是來源估計，輕軌轉乘計費仍待官方確認，不作 2027 年確定票價。",
@@ -118,7 +118,10 @@
         "notes": [],
         "timeStatus": "planned",
         "timezone": "Asia/Seoul",
-        "after": false
+        "after": false,
+        "routePlaceIds": [
+          "haeundae-lodging"
+        ]
       },
       {
         "id": "day1-exchange",
@@ -173,7 +176,7 @@
         "timeLabel": "21:40 後",
         "startTime": "21:40",
         "endTime": null,
-        "title": "返回住宿",
+        "title": "返回海雲台住宿",
         "type": "activity",
         "placeId": null,
         "restaurantGroupId": null,
@@ -183,12 +186,12 @@
         "after": true,
         "transport": {
           "from": "海雲台海灘",
-          "to": "海雲台預計住宿",
           "mode": "步行／計程車",
-          "duration": "依住宿地址確認",
+          "duration": "依當日步行或車程",
           "alternative": "現場叫車",
           "transfer": "待確認",
-          "note": "規劃預估，非即時交通；需出發前確認。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "toPlaceId": "haeundae-lodging"
         }
       }
     ],
@@ -206,7 +209,7 @@
         "timeLabel": "09:00",
         "startTime": "09:00",
         "endTime": null,
-        "title": "海雲台出發",
+        "title": "從海雲台住宿出發",
         "type": "transport",
         "placeId": null,
         "restaurantGroupId": null,
@@ -215,13 +218,13 @@
         "timezone": "Asia/Seoul",
         "after": false,
         "transport": {
-          "from": "海雲台",
           "to": "斜坡滑車",
           "mode": "計程車",
           "duration": "45～60 分鐘",
           "alternative": "大眾運輸",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "fromPlaceId": "haeundae-lodging"
         }
       },
       {
@@ -258,7 +261,7 @@
           "duration": "30～45 分鐘",
           "alternative": "公車",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。"
         }
       },
       {
@@ -295,7 +298,7 @@
           "duration": "45～60 分鐘",
           "alternative": "大眾運輸",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。"
         }
       },
       {
@@ -402,7 +405,7 @@
         "timeLabel": "20:30 後",
         "startTime": "20:30",
         "endTime": null,
-        "title": "返回住宿",
+        "title": "返回海雲台住宿",
         "type": "activity",
         "placeId": null,
         "restaurantGroupId": null,
@@ -412,12 +415,12 @@
         "after": true,
         "transport": {
           "from": "Marine City",
-          "to": "海雲台預計住宿",
           "mode": "計程車",
-          "duration": "約 10～30 分鐘，依住宿確認",
+          "duration": "約 10～30 分鐘",
           "alternative": "步行，視距離而定",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；需出發前確認。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "toPlaceId": "haeundae-lodging"
         }
       }
     ],
@@ -458,13 +461,13 @@
         "timezone": "Asia/Seoul",
         "after": false,
         "transport": {
-          "from": "海雲台",
           "to": "甘川文化村",
           "mode": "計程車",
           "duration": "約 60～90 分鐘",
           "alternative": "地鐵＋公車",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；需出發前確認。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "fromPlaceId": "haeundae-lodging"
         }
       },
       {
@@ -587,7 +590,7 @@
         "timeLabel": "20:20 後",
         "startTime": "20:20",
         "endTime": null,
-        "title": "返回海雲台",
+        "title": "返回海雲台住宿",
         "type": "transport",
         "placeId": null,
         "restaurantGroupId": null,
@@ -597,12 +600,12 @@
         "after": true,
         "transport": {
           "from": "松島",
-          "to": "海雲台",
           "mode": "計程車",
           "duration": "50～90 分鐘",
           "alternative": "地鐵轉乘",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "toPlaceId": "haeundae-lodging"
         }
       }
     ],
@@ -648,13 +651,13 @@
         "timezone": "Asia/Seoul",
         "after": false,
         "transport": {
-          "from": "海雲台",
           "to": "西面",
           "mode": "地鐵",
           "duration": "40～60 分鐘",
           "alternative": "計程車",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "fromPlaceId": "haeundae-lodging"
         }
       },
       {
@@ -700,12 +703,12 @@
         "after": false,
         "transport": {
           "from": "西面",
-          "to": "海雲台預計住宿",
           "mode": "地鐵",
           "duration": "40～60 分鐘",
           "alternative": "計程車",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "toPlaceId": "haeundae-lodging"
         }
       },
       {
@@ -720,7 +723,10 @@
         "notes": [],
         "timeStatus": "planned",
         "timezone": "Asia/Seoul",
-        "after": false
+        "after": false,
+        "routePlaceIds": [
+          "haeundae-lodging"
+        ]
       },
       {
         "id": "day4-7",
@@ -736,13 +742,13 @@
         "timezone": "Asia/Seoul",
         "after": false,
         "transport": {
-          "from": "海雲台",
           "to": "廣安里",
           "mode": "計程車",
           "duration": "30～50 分鐘",
           "alternative": "地鐵＋步行",
           "transfer": "否",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "fromPlaceId": "haeundae-lodging"
         }
       },
       {
@@ -806,7 +812,7 @@
         "timeLabel": "20:30 後",
         "startTime": "20:30",
         "endTime": null,
-        "title": "返回海雲台",
+        "title": "返回海雲台住宿",
         "type": "transport",
         "placeId": null,
         "restaurantGroupId": null,
@@ -816,12 +822,12 @@
         "after": true,
         "transport": {
           "from": "廣安里",
-          "to": "海雲台",
           "mode": "地鐵／計程車",
           "duration": "30～60 分鐘",
           "alternative": "候車人多時提早離開",
           "transfer": "視方式而定",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "toPlaceId": "haeundae-lodging"
         }
       }
     ],
@@ -870,14 +876,17 @@
         "timeLabel": "10:00～10:30",
         "startTime": "10:00",
         "endTime": "10:30",
-        "title": "整理行李",
+        "title": "返回海雲台住宿取行李",
         "type": "activity",
         "placeId": null,
         "restaurantGroupId": null,
         "notes": [],
         "timeStatus": "planned",
         "timezone": "Asia/Seoul",
-        "after": false
+        "after": false,
+        "routePlaceIds": [
+          "haeundae-lodging"
+        ]
       },
       {
         "id": "day5-4",
@@ -913,13 +922,13 @@
         "timezone": "Asia/Seoul",
         "after": false,
         "transport": {
-          "from": "海雲台預計住宿",
           "to": "金海機場",
           "mode": "預約大型計程車",
           "duration": "60～100 分鐘",
           "alternative": "機場巴士／地鐵＋輕軌",
           "transfer": "視方式而定",
-          "note": "規劃預估，非即時交通；住宿地址未核實。"
+          "note": "規劃預估，非即時交通；需出發前確認。",
+          "fromPlaceId": "haeundae-lodging"
         }
       },
       {

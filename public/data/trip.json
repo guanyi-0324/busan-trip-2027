@@ -27,11 +27,18 @@
   "airline": "釜山航空 Air Busan",
   "flightNote": "旅客提供的暫定資料；出發前確認航班。",
   "lodging": {
-    "name": "海雲台 Airbnb",
-    "status": "預計住宿・尚未確認訂房",
-    "url": "https://www.airbnb.com.tw/rooms/1763027705885706552",
-    "address": null,
-    "note": "地址尚未核實，不提供住宿導航。"
+    "id": "haeundae-lodging",
+    "name": "海雲台住宿",
+    "bookingStatus": "已預訂",
+    "checkIn": "2027-03-10",
+    "checkOut": "2027-03-14",
+    "nights": 4,
+    "addressZh": "韓國釜山廣域市海雲台區 Gunam-ro 21beon-gil 6",
+    "address": "6 Gunam-ro 21beon-gil, Haeundae, Busan 48095, South Korea",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=6%20Gunam-ro%2021beon-gil%2C%20Haeundae%2C%20Busan%2048095%2C%20South%20Korea",
+    "latitude": 35.162288,
+    "longitude": 129.160783,
+    "coordinateSource": "https://creatrip.com/en/stays/6682ea3d721f0610aa2043ad"
   },
   "reminders": [
     "韓國使用韓元 KRW。",

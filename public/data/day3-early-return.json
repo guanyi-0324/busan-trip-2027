@@ -1,0 +1,370 @@
+{
+  "dayNumber": 3,
+  "title": "✈️ 旅伴提前回國方案",
+  "subtitle": "行李寄放・早餐推薦・機場交通",
+  "date": "2027-03-12",
+  "weekday": "星期五",
+  "timezoneLabel": "韓國時間 KST",
+  "travelers": {
+    "daytime": 5,
+    "earlyReturn": 1,
+    "dinner": 4
+  },
+  "flight": {
+    "status": "tentative",
+    "departure": "22:00",
+    "arriveBefore": "19:00",
+    "destinationId": "international-terminal"
+  },
+  "confirmation": {
+    "flight": "航班時間尚未正式確認。",
+    "restaurants": "早餐資訊為參考資料，請於出發前重新確認，當天依實際情況選擇。",
+    "transport": "交通時間及費用均為預估，請於出發前重新確認班次、票價及路況。"
+  },
+  "morning": {
+    "schedule": [
+      {
+        "time": "07:15",
+        "label": "海雲台住宿出發"
+      },
+      {
+        "time": "07:30",
+        "label": "搭乘地鐵"
+      },
+      {
+        "time": "08:30",
+        "label": "抵達札嘎其站"
+      },
+      {
+        "time": "08:30–08:45",
+        "label": "寄放行李"
+      },
+      {
+        "time": "08:45–09:15",
+        "label": "五人享用早餐"
+      },
+      {
+        "time": "09:15–09:30",
+        "label": "搭計程車前往甘川文化村"
+      },
+      {
+        "activityId": "day3-2"
+      },
+      {
+        "activityId": "day3-2",
+        "timeField": "endTime",
+        "suffix": " 後",
+        "label": "接續原本正式行程"
+      }
+    ],
+    "start": "haeundae-station",
+    "legs": [
+      {
+        "lineId": "line-2",
+        "direction": "梁山（양산）",
+        "to": "seomyeon-station",
+        "note": "轉乘地鐵 1 號線"
+      },
+      {
+        "lineId": "line-1",
+        "direction": "多大浦海水浴場（다대포해수욕장）",
+        "to": "jagalchi-station",
+        "note": "下車，前往置物櫃"
+      }
+    ],
+    "fare": {
+      "min": 8000,
+      "max": 10000
+    }
+  },
+  "locker": {
+    "placeId": "jagalchi-station",
+    "location": "地下 B1，靠近 3 號出口",
+    "size": "43 × 90 × 60 cm",
+    "feeId": "locker",
+    "notes": [
+      "實際空位、尺寸及收費以現場為準。",
+      "行李全天寄放在札嘎其站。",
+      "中午吃完海鮮午餐後先將行李留在置物櫃，避免帶往松島海上纜車及汗蒸幕。",
+      "傍晚由提前回國的旅伴自行取回行李。"
+    ],
+    "sources": [
+      {
+        "title": "Where is Locker · 札嘎其站",
+        "url": "https://whereislocker.kr/en/station/busan-jagalchi"
+      },
+      {
+        "title": "釜山交通公社 · 置物櫃",
+        "url": "https://www2.humetro.busan.kr/homepage/english/facilities/list02.do?gubun=4&menu_no=1006010704"
+      }
+    ]
+  },
+  "breakfast": [
+    {
+      "id": "first-gukbap",
+      "nameZh": "一等鐵鍋豬肉湯飯",
+      "nameKo": "1등가마솥돼지국밥",
+      "preferred": true,
+      "hours": "24 小時",
+      "dishes": [
+        "豬肉湯飯",
+        "豬骨醒酒湯"
+      ],
+      "budget": {
+        "min": 10000,
+        "max": 13000
+      },
+      "note": "靠近札嘎其站，交通動線方便。",
+      "reference": {
+        "title": "食記參考",
+        "url": "https://windko.tw/jagalchi-1st/"
+      }
+    },
+    {
+      "id": "daega-gukbap",
+      "nameZh": "大家豬肉湯飯",
+      "nameKo": "대가돼지국밥",
+      "hours": "24 小時",
+      "dishes": [
+        "豬肉湯飯",
+        "人蔘雞湯"
+      ],
+      "budget": {
+        "min": 10000,
+        "max": 15000
+      }
+    },
+    {
+      "id": "sinchang-toast",
+      "nameZh": "新昌吐司",
+      "nameKo": "신창토스트",
+      "hours": "07:00 開始",
+      "dishes": [
+        "火腿起司蛋吐司",
+        "豆漿"
+      ],
+      "budget": {
+        "min": 5000,
+        "max": 8000
+      },
+      "note": "店面較小，五人可能需要分開入座。"
+    },
+    {
+      "id": "obok",
+      "nameZh": "五福食堂",
+      "nameKo": "오복식당",
+      "hours": "03:00 開始",
+      "closed": "星期三",
+      "dishes": [
+        "烤鯖魚定食",
+        "烤白帶魚定食"
+      ],
+      "budget": {
+        "min": 8000,
+        "max": 11000
+      }
+    }
+  ],
+  "sharedActivities": [
+    {
+      "id": "day3-2"
+    },
+    {
+      "id": "day3-3"
+    },
+    {
+      "id": "day3-4",
+      "detail": "水晶車廂往返"
+    },
+    {
+      "id": "day3-5",
+      "timeField": "startTime",
+      "prefix": "抵達"
+    }
+  ],
+  "remainingActivities": [
+    {
+      "id": "day3-5",
+      "timeField": "endTime",
+      "prefix": "結束"
+    },
+    {
+      "id": "day3-6"
+    }
+  ],
+  "remainingNote": "其餘行程維持原定安排。",
+  "defaultPlanId": "rail",
+  "fees": {
+    "locker": {
+      "label": "行李寄放",
+      "min": 6000,
+      "from": true
+    },
+    "spa-taxi": {
+      "label": "汗蒸幕至札嘎其站計程車",
+      "min": 5000,
+      "max": 8000
+    },
+    "airport-rail": {
+      "label": "札嘎其站至機場地鐵及輕軌",
+      "min": 2500,
+      "max": 3500
+    },
+    "airport-taxi": {
+      "label": "札嘎其站至金海機場計程車",
+      "min": 17000,
+      "max": 25000
+    }
+  },
+  "commonFeeIds": [
+    "locker",
+    "spa-taxi"
+  ],
+  "lines": {
+    "line-1": {
+      "name": "地鐵 1 號線",
+      "color": "orange"
+    },
+    "line-2": {
+      "name": "地鐵 2 號線",
+      "color": "green"
+    },
+    "light-rail": {
+      "name": "釜山金海輕軌（부산김해경전철）",
+      "color": "purple"
+    },
+    "walk": {
+      "name": "步行",
+      "color": "neutral"
+    },
+    "taxi": {
+      "name": "計程車",
+      "color": "neutral"
+    }
+  },
+  "plans": [
+    {
+      "id": "rail",
+      "letter": "A",
+      "name": "地鐵＋輕軌",
+      "priority": "首選",
+      "reasons": [
+        "星期五傍晚為下班尖峰時段。",
+        "較少受道路塞車影響。",
+        "交通費用較低。",
+        "抵達機場時間相對容易掌握。"
+      ],
+      "leave": "17:00",
+      "stationTaxi": "17:00–17:30",
+      "pickup": "17:30–17:45",
+      "departStation": "17:45",
+      "departLabel": "搭乘地鐵前往機場",
+      "arrive": "18:45–19:00",
+      "duration": "60～75 分鐘",
+      "transfers": 2,
+      "traffic": "低",
+      "luggage": "普通",
+      "airportFeeId": "airport-rail",
+      "start": "jagalchi-station",
+      "legs": [
+        {
+          "lineId": "line-1",
+          "direction": "老圃（노포）",
+          "duration": "15～20 分鐘",
+          "to": "seomyeon-station",
+          "note": "轉乘地鐵 2 號線"
+        },
+        {
+          "lineId": "line-2",
+          "direction": "梁山（양산）",
+          "duration": "15～20 分鐘",
+          "to": "sasang-station",
+          "note": "轉乘釜山金海輕軌"
+        },
+        {
+          "lineId": "light-rail",
+          "direction": "加耶大（가야대）",
+          "duration": "6～8 分鐘",
+          "to": "airport-station",
+          "note": "下車，依照國際航廈指標步行"
+        },
+        {
+          "lineId": "walk",
+          "to": "international-terminal",
+          "note": "辦理報到、行李托運及出境手續。"
+        }
+      ],
+      "durationNote": "含轉乘、候車及步行"
+    },
+    {
+      "id": "taxi",
+      "letter": "B",
+      "name": "計程車",
+      "priority": "備選",
+      "reasons": [
+        "行李較重或較大。",
+        "搭乘地鐵及轉乘不便。",
+        "希望直達機場國際航廈。",
+        "當天道路交通狀況良好。"
+      ],
+      "leave": "17:15",
+      "stationTaxi": "17:15–17:45",
+      "pickup": "17:45–18:00",
+      "departStation": "18:00",
+      "departLabel": "搭計程車前往金海機場",
+      "arrive": "18:30–19:00",
+      "duration": "30～60 分鐘",
+      "transfers": 0,
+      "traffic": "高",
+      "luggage": "高",
+      "airportFeeId": "airport-taxi",
+      "start": "jagalchi-station",
+      "legs": [
+        {
+          "lineId": "taxi",
+          "to": "international-terminal",
+          "note": "請司機在國際線出發大廳下車。"
+        }
+      ],
+      "copyDestination": true,
+      "note": "星期五傍晚可能塞車。若當天交通狀況不佳，請提早離隊或改搭地鐵。"
+    }
+  ],
+  "spaActivityId": "day3-5",
+  "comparison": {
+    "scope": "札嘎其站至金海機場",
+    "note": "以實際車資為準。"
+  },
+  "navigation": {
+    "commonIds": [
+      "haeundae-lodging",
+      "haeundae-station",
+      "seomyeon-station",
+      "jagalchi-station",
+      "gamcheon",
+      "spa"
+    ],
+    "places": {
+      "seomyeon-station": {
+        "nameZh": "西面站",
+        "nameKo": "서면역",
+        "latitude": 35.15778,
+        "longitude": 129.05917,
+        "coordinateSource": "https://en.wikipedia.org/wiki/Seomyeon_station"
+      },
+      "jagalchi-station": {
+        "nameZh": "札嘎其站",
+        "nameKo": "자갈치역",
+        "latitude": 35.097405,
+        "longitude": 129.026828,
+        "coordinateSource": "https://en.wikipedia.org/wiki/Jagalchi_station"
+      },
+      "international-terminal": {
+        "nameZh": "金海國際機場國際航廈",
+        "nameKo": "김해국제공항 국제선 터미널",
+        "markerId": "airport"
+      }
+    },
+    "mapNote": "地圖標記為車站及機場代表位置。國際航廈及早餐店等地點可使用導航連結搜尋。"
+  }
+}

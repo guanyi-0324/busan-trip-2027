@@ -3,10 +3,11 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const baseUrl=process.env.BUSAN_QA_URL||'http://127.0.0.1:5173/busan-trip-2027/';
 const browser=await chromium.launch({channel:'msedge',headless:true});
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];page.on('pageerror',e=>errors.push(e.stack));
-await page.goto('http://127.0.0.1:5173/busan-trip-2027/#overview');
+await page.goto(baseUrl+'#overview');
 await page.locator('#overview-day-5').waitFor();
 assert.equal(await page.locator('.journal-day').count(),5);
 assert.equal(await page.locator('.activity').count(),46);
@@ -32,6 +33,64 @@ await page.locator('[data-scroll="overview-day-4"]').click();
 await page.waitForTimeout(1500);
 assert.ok(await page.locator('#overview-day-4').evaluate(e=>e.getBoundingClientRect().top>=130));
 for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overview overflow '+width);}
+const early=page.locator('#early-return');
+assert.equal(await early.count(),0,'overview should exclude the alternate plan');
+await page.locator('.bottom-nav [data-view="daily"]').click();
+await page.locator('[data-day="2"]').click();
+const official=await page.locator('#daily .timeline').innerHTML();
+assert.equal(await early.getAttribute('open'),null);
+await early.locator('summary').click();
+const rail=early.locator('[data-early-panel="rail"]');
+const taxi=early.locator('[data-early-panel="taxi"]');
+assert.equal(await early.getByRole('radio',{name:/地鐵＋輕軌/}).isChecked(),true);
+assert.equal(await rail.isVisible(),true);
+assert.equal(await taxi.isVisible(),false);
+assert.equal(await early.locator('.restaurant-grid article').count(),4);
+assert.match(await early.innerText(),/地下 B1.*3 號出口/);
+assert.match(await early.innerText(),/43 × 90 × 60 cm/);
+assert.match(await early.innerText(),/₩13,500～22,500/);
+assert.match(await early.innerText(),/暫定班機 22:00/);
+assert.match(await early.innerText(),/18:15\s+結束Spa Haesurang/);
+const names=['1등가마솥돼지국밥','대가돼지국밥','신창토스트','오복식당'];
+const breakfastLinks=await early.locator('.restaurant-grid').getByRole('link',{name:/Naver Map/}).evaluateAll(links=>links.map(link=>decodeURI(link.href)));
+assert.equal(breakfastLinks.length,4);
+for(const [index,name] of names.entries())assert.ok(breakfastLinks[index].startsWith('https://map.naver.com/p/search/'+name));
+assert.match(await rail.innerText(),/17:00\s+提前回國旅伴離隊/);
+assert.match(await rail.innerText(),/18:45–19:00/);
+assert.match(await rail.innerText(),/₩13,500～17,500 起/);
+for(const [zh,ko] of [['札嘎其站','자갈치역'],['西面站','서면역'],['沙上站','사상역'],['機場站','공항역'],['金海國際機場國際航廈','김해국제공항 국제선 터미널']]){
+  const row=rail.locator('.early-route li').filter({hasText:zh});
+  assert.ok((await row.innerText()).includes(ko));
+}
+assert.deepEqual(await rail.locator('[data-line-color]').evaluateAll(legs=>legs.map(leg=>leg.dataset.lineColor)),['orange','green','purple','neutral']);
+await early.locator('#early-stop-map .leaflet-marker-icon').first().waitFor();
+assert.equal(await early.locator('#early-stop-map .leaflet-marker-icon').count(),5);
+assert.equal(await early.locator('#early-stop-map .leaflet-overlay-pane path').count(),0);
+await early.getByRole('radio',{name:/計程車/}).check();
+assert.equal(await rail.isVisible(),false);
+assert.equal(await taxi.isVisible(),true);
+assert.match(await taxi.innerText(),/17:15\s+提前回國旅伴離隊/);
+assert.match(await taxi.innerText(),/18:30–19:00/);
+assert.match(await taxi.innerText(),/₩28,000～39,000 起/);
+assert.equal(await taxi.getByRole('link',{name:/Naver Map/}).count(),2);
+assert.equal(await early.locator('#early-stop-map .leaflet-marker-icon').count(),2);
+await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+await taxi.getByRole('button',{name:'複製韓文目的地'}).click();
+await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('已複製韓文名稱'));
+assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'김해국제공항 국제선 터미널');
+for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const name of [/地鐵＋輕軌/,/計程車/]){
+    await early.getByRole('radio',{name}).check();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Day 3 overflow '+width);
+    assert.ok(await early.evaluate(element=>element.scrollWidth<=element.clientWidth),'alternate panel overflow '+width);
+  }
+}
+assert.equal(await page.locator('#daily .timeline').innerHTML(),official);
+await early.locator('summary').click();
+assert.equal(await early.getAttribute('open'),null);
+await page.locator('[data-day="3"]').click();
+assert.equal(await early.count(),0);
 await page.setViewportSize({width:390,height:844});
 await page.locator('.bottom-nav [data-view="map"]').click();
 await page.locator('.leaflet-marker-icon').first().waitFor();
@@ -53,10 +112,10 @@ fs.mkdirSync('artifacts',{recursive:true});await page.screenshot({path:'artifact
 await page.locator('.bottom-nav [data-view="overview"]').click();
 await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'artifacts/overview-mobile-dark.png',fullPage:false});
 await page.locator('#theme').click();await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'artifacts/overview-desktop.png',fullPage:false});
-for(const route of ['home','daily','food','map','info','overview']){await page.goto('http://127.0.0.1:5173/busan-trip-2027/#'+route);await page.locator('.bottom-nav').waitFor();assert.equal(await page.locator('main h1,main h2').count()>0,true);}
-await page.goto('http://127.0.0.1:5173/busan-trip-2027/#food');await page.locator('[data-save]').first().click();const savedId=await page.locator('[data-save]').first().getAttribute('data-save');await page.reload();await page.locator('[data-save="'+savedId+'"]').waitFor();assert.equal(await page.locator('[data-save="'+savedId+'"]').getAttribute('aria-pressed'),'true');await page.locator('#saved-only').click();assert.equal(await page.locator('.catalog .restaurant').count(),1);
+for(const route of ['home','daily','food','map','info','overview']){await page.goto(baseUrl+'#'+route);await page.locator('.bottom-nav').waitFor();assert.equal(await page.locator('main h1,main h2').count()>0,true);}
+await page.goto(baseUrl+'#food');await page.locator('[data-save]').first().click();const savedId=await page.locator('[data-save]').first().getAttribute('data-save');await page.reload();await page.locator('[data-save="'+savedId+'"]').waitFor();assert.equal(await page.locator('[data-save="'+savedId+'"]').getAttribute('aria-pressed'),'true');await page.locator('#saved-only').click();assert.equal(await page.locator('.catalog .restaurant').count(),1);
 await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async payload=>{window.sharedPayload=payload;}}));await page.locator('#share').click();assert.equal(await page.evaluate(()=>window.sharedPayload.url),page.url());await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:undefined}));await page.locator('#share').click();await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('已複製網址'));assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),page.url());
-const denied=await browser.newPage({viewport:{width:390,height:844}});await denied.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('disabled');};});await denied.goto('http://127.0.0.1:5173/busan-trip-2027/#overview');await denied.locator('[data-list-add="shopping"] input').fill('無儲存模式');await denied.locator('[data-list-add="shopping"] button').click();assert.ok((await denied.locator('#toast').innerText()).includes('無法儲存'));await denied.close();
-assert.deepEqual(errors,[]);console.log('Browser QA passed: overview, multiple expansions, scroll, shopping CRUD/persistence, preparation, five map filters, bilingual popup, clipboard, day navigation, layers, dark mode, responsive widths and hash refresh.');await browser.close();
+const denied=await browser.newPage({viewport:{width:390,height:844}});await denied.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('disabled');};});await denied.goto(baseUrl+'#overview');await denied.locator('[data-list-add="shopping"] input').fill('無儲存模式');await denied.locator('[data-list-add="shopping"] button').click();assert.ok((await denied.locator('#toast').innerText()).includes('無法儲存'));await denied.close();
+assert.deepEqual(errors,[]);console.log('Browser QA passed: Day 3 early return, overview, multiple expansions, scroll, shopping CRUD/persistence, preparation, five map filters, bilingual popup, clipboard, day navigation, layers, dark mode, responsive widths and hash refresh.');await browser.close();
 
 
